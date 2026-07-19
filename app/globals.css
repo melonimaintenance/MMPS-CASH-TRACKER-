@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --bg1: #1a2e4a;
+  --bg2: #0f1e33;
+  --bg3: #0a1525;
+  --card: #1e3352;
+  --edge: #2e4d7a;
+  --cream: #f0ead6;
+  --green: #2ecc71;
+  --lime: #a8e063;
+  --teal: #1abc9c;
+  --orange: #e8892a;
+  --orange-l: #f5ab58;
+  --red: #e74c3c;
+  --purple: #9b59b6;
+  --purple-l: #c39bd3;
+  --line: #2a4068;
+  --muted: #7fa8d4;
+}
+
+@theme inline {
+  --color-bg1: var(--bg1);
+  --color-bg2: var(--bg2);
+  --color-bg3: var(--bg3);
+  --color-card: var(--card);
+  --color-edge: var(--edge);
+  --color-cream: var(--cream);
+  --color-green: var(--green);
+  --color-lime: var(--lime);
+  --color-teal: var(--teal);
+  --color-orange: var(--orange);
+  --color-orange-l: var(--orange-l);
+  --color-red: var(--red);
+  --color-purple: var(--purple);
+  --color-purple-l: var(--purple-l);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --font-heading: "Trebuchet MS", Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  height: 100%;
+  background: var(--bg3);
+}
+
+body {
+  min-height: 100%;
+  font-family: var(--font-heading);
+  color: var(--cream);
+  background: radial-gradient(130% 80% at 50% -5%, #1e3d6e 0%, var(--bg1) 40%, var(--bg2) 75%, var(--bg3) 100%);
+  background-attachment: fixed;
+}
+
+.glass {
+  background: linear-gradient(155deg, var(--card) 0%, #152844 100%);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent);
+  pointer-events: none;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 100%;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 11px;
+  font-size: 15px;
+  font-family: var(--font-heading);
+  background: #152844;
+  color: var(--cream);
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--green) !important;
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.22);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.65;
+}

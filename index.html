@@ -214,7 +214,10 @@ input::placeholder{color:var(--muted);opacity:.65}
       <div style="font-size:20px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(135deg,#fff,#A8E063);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1">Meloni<br><span style="font-size:16px">Maintenance</span></div>
       <div style="font-family:var(--mf);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-top:2px">Cash Flow Tracker</div>
     </div>
-    <div id="sync-badge" style="margin-bottom:0;flex-direction:column;text-align:right"><span id="sync-icon">💾</span><span id="sync-text" style="color:var(--green)">Saved</span></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+      <div id="sync-badge" style="margin-bottom:0;flex-direction:column;text-align:right"><span id="sync-icon">💾</span><span id="sync-text" style="color:var(--green)">Saved</span></div>
+      <button onclick="exportData()" style="background:none;border:1px solid var(--edge);border-radius:8px;padding:4px 8px;color:var(--lime);font-family:var(--mf);font-size:9px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer">⭳ Export</button>
+    </div>
   </div>
 
   <!-- ═══ DASHBOARD ═══ -->
@@ -358,6 +361,22 @@ function showSaved(ok){
   document.getElementById('sync-icon').textContent=ok?'💾':'⚠️';
   document.getElementById('sync-text').textContent=ok?'Saved':'Error';
   document.getElementById('sync-text').style.color=ok?'var(--green)':'var(--orange)';
+}
+
+// Downloads the raw job list as JSON so it can be uploaded to the new
+// Business Hub app's /import page. Run this on the device where the real
+// data lives (e.g. the phone this was added to the home screen on).
+function exportData(){
+  const raw=localStorage.getItem(STORE_KEY)||'[]';
+  const blob=new Blob([raw],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`meloni-cf-v3-export-${todayStr()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
 }
 
 const CATS=[
