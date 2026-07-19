@@ -40,8 +40,9 @@ provisioned for you:
 
 1. Create a project at [supabase.com](https://supabase.com) (the
    `ap-southeast-2` Sydney region is closest for AU latency).
-2. In **Settings → API**, note your **Project URL**, **anon public key**,
-   and **service_role key**.
+2. In **Settings → API Keys**, note your **Project URL**, **publishable key**
+   (older projects call this the **anon public key**), and **secret key**
+   (older projects call this the **service_role key**).
 3. In **Authentication → Providers**, turn **off** "Allow new users to sign
    up" — this app is single-user, and the owner account is created directly
    in the dashboard (next step).

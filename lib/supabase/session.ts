@@ -4,6 +4,11 @@ import type { Database } from "@/lib/types/database";
 
 const PUBLIC_PATHS = ["/login", "/auth/callback"];
 
+// Supabase projects created since mid-2025 issue a "publishable" key
+// (sb_publishable_...) instead of the legacy anon JWT; either works here.
+const SUPABASE_KEY =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY! || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+
 // Called from proxy.ts on every request. Refreshes the Supabase session
 // cookie and gates every route outside PUBLIC_PATHS behind an authenticated
 // session. Note: this is a first line of defense, not the only one — Server
@@ -15,7 +20,7 @@ export async function updateSession(request: NextRequest) {
 
   const supabase = createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    SUPABASE_KEY,
     {
       cookies: {
         getAll() {
